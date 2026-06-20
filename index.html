@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>お施主様専用 記念日ご予約 | 9Sense dining</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Serif JP', serif; }
+    .font-sans { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+    .fade-in { animation: fadeIn 0.8s ease-in-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="text-stone-800 antialiased selection:bg-stone-200 bg-[#f9f8f6]">
+
+  <header id="header" class="fixed w-full top-0 z-40 transition-all duration-300 bg-transparent py-5">
+    <div class="container mx-auto px-6 flex justify-between items-center">
+      <div class="flex flex-col items-start">
+        <h1 id="header-title" class="tracking-widest text-2xl text-white transition-colors duration-300">9Sense dining</h1>
+        <span id="header-sub" class="text-xs tracking-widest text-white/80 transition-colors duration-300">Owners Special Anniversary</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="step-0">
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+      <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1544148103-0773bf10d330?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80" alt="Special Dinner Course" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-black/40"></div>
+      </div>
+      <div class="relative z-10 text-center text-white px-4 mt-16 fade-in">
+        <p class="text-sm md:text-base tracking-[0.2em] mb-4 text-stone-200">Owners Special Anniversary</p>
+        <h2 class="text-3xl md:text-5xl lg:text-6xl mb-6 tracking-widest leading-relaxed">
+          <span class="inline-block">お施主様の</span><span class="inline-block">特別な一日を、</span><br />
+          <span class="inline-block">ドロフィーズキャンパスで。</span>
+        </h2>
+        <p class="text-base md:text-lg font-light tracking-widest mb-10 leading-relaxed font-sans">
+          ランチコース ¥3,300〜 / ディナーコース ¥5,500
+        </p>
+        <button onclick="scrollToReservation()" class="bg-white text-stone-800 px-10 py-4 text-lg tracking-widest hover:bg-stone-100 transition-all duration-300">記念日を予約する</button>
+      </div>
+    </section>
+  </div>
+
+  <section id="reservation-section" class="py-20 bg-white border-t border-stone-200">
+    <div class="container mx-auto px-4 max-w-3xl">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl text-stone-800 tracking-widest mb-3">Reservation</h2>
+        <p class="text-stone-500 text-sm tracking-wider font-sans">お施主様専用 ご予約フォーム</p>
+      </div>
+
+      <div class="bg-[#f9f8f6] p-6 md:p-10 shadow-sm border border-stone-200">
+        
+        <div id="step-1" class="fade-in">
+          <form id="reservation-form" class="space-y-8">
+            
+            <!-- ご利用目的（コース選択） -->
+            <div>
+              <h3 class="text-lg text-stone-800 mb-4 flex items-center border-b border-stone-200 pb-2">ご希望のプラン</h3>
+              <div class="space-y-4">
+                <label class="block text-sm text-stone-600 mb-2">ご利用目的 <span class="text-red-500">*</span></label>
+                <select id="course-select" name="course" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white font-sans text-stone-800" required>
+                  <option value="">選択してください</option>
+                  <option value="ランチコース (¥3,300〜)">ランチコース (¥3,300〜)</option>
+                  <option value="ディナーコース (¥5,500)">ディナーコース (¥5,500)</option>
+                  <option value="ディナー お席のみ予約 (アラカルト)">ディナー お席のみ予約 (アラカルト)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 記念日とサプライズ -->
+            <div id="anniversary-block" class="hidden fade-in bg-stone-50 p-5 border border-stone-200 space-y-4">
+              <div>
+                <label class="block text-sm text-stone-600 mb-2">どなたの、どんな記念日ですか？ <span class="text-red-500">*</span></label>
+                <input type="text" name="anniversary_detail" placeholder="例：妻の誕生日、結婚5周年記念" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white font-sans" required />
+              </div>
+              <div>
+                <label class="block text-sm text-stone-600 mb-2">サプライズのご希望</label>
+                <select name="surprise" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white font-sans text-stone-800">
+                  <option value="希望しない">希望しない</option>
+                  <option value="生チョコのプレート (¥550)">生チョコのプレート (¥550)</option>
+                  <option value="マロンのクリームブリュレ (¥1,320)">マロンのクリームブリュレ (¥1,320)</option>
+                  <option value="季節のフルーツ盛り合わせ (¥2,200)">季節のフルーツ盛り合わせ (¥2,200)</option>
+                  <option value="記念日ケーキ 5号サイズ (¥3,520)">記念日ケーキ 5号サイズ (¥3,520)</option>
+                </select>
+                <p class="text-[10px] text-stone-500 mt-2 font-sans">※メッセージをご希望の方は、下部の「その他ご要望」欄にご記入ください。</p>
+              </div>
+            </div>
+
+            <!-- 日時と人数 -->
+            <div id="datetime-block" class="hidden fade-in">
+              <h3 class="text-lg text-stone-800 mb-4 flex items-center border-b border-stone-200 pb-2">日時と人数</h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-stone-600 mb-2">ご来店日 <span class="text-red-500">*</span></label>
+                  <input type="date" id="date-input" name="date" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white font-sans text-stone-800" required />
+                  <p id="date-error" class="text-xs text-red-500 mt-1 hidden font-sans"></p>
+                  <p class="text-[10px] text-stone-500 mt-1 font-sans">※事前ご予約は前日まで受付。定休日は火・水（ディナーは月も休業）となります。</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm text-stone-600 mb-2">お時間 <span class="text-red-500">*</span></label>
+                    <select id="time-select" name="time" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white font-sans text-stone-800" required>
+                      <option value="">選択</option>
+                      <!-- JSでランチ/ディナーによって選択肢を切り替え -->
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-sm text-stone-600 mb-2">大人 <span class="text-red-500">*</span></label>
+                    <select name="adults" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white font-sans text-stone-800" required>
+                      <option value="1">1名様</option>
+                      <option value="2" selected>2名様</option>
+                      <option value="3">3名様</option>
+                      <option value="4">4名様</option>
+                      <option value="5">5名様</option>
+                      <option value="6">6名様</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm text-stone-600 mb-2">お子様 (小学生以下)</label>
+                    <select id="children-select" name="children" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white font-sans text-stone-800">
+                      <option value="0">0名様</option>
+                      <option value="1">1名様</option>
+                      <option value="2">2名様</option>
+                      <option value="3">3名様</option>
+                      <option value="4">4名様</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div id="child-fields" class="hidden bg-stone-50 p-5 border border-stone-200 mt-2 space-y-4 fade-in">
+                  <p class="text-sm font-bold text-stone-800 mb-2">お子様についてお聞かせください</p>
+                  <div>
+                    <label class="block text-sm text-stone-600 mb-1">お子様の年齢 <span class="text-red-500">*</span></label>
+                    <input type="text" id="childAges" name="childAges" placeholder="例: 3歳、5歳" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white text-sm font-sans" />
+                  </div>
+                  <div>
+                    <label class="block text-sm text-stone-600 mb-1">お子様のお食事 <span class="text-red-500">*</span></label>
+                    <select id="childMeal" name="childMeal" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white text-sm font-sans text-stone-800">
+                      <option value="">選択してください</option>
+                      <option value="コースを注文する (大人と同内容)">コースを注文する (大人と同内容)</option>
+                      <option value="食事なし (取り分け)">食事なし (取り分け)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-sm text-stone-600 mb-1">ベビーチェアのご利用</label>
+                    <select name="babyChairs" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white text-sm font-sans text-stone-800">
+                      <option value="0">不要</option>
+                      <option value="1">1脚 必要</option>
+                      <option value="2">2脚 必要</option>
+                    </select>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- お客様情報 -->
+            <div id="customer-block" class="hidden fade-in">
+              <h3 class="text-lg text-stone-800 mb-4 flex items-center border-b border-stone-200 pb-2">お客様情報</h3>
+              <div class="space-y-4">
+                <div>
+                  <label class="block text-sm text-stone-600 mb-2">お名前 <span class="text-red-500">*</span></label>
+                  <input type="text" name="name" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white" required />
+                </div>
+                <div>
+                  <label class="block text-sm text-stone-600 mb-2">お電話番号 <span class="text-red-500">*</span></label>
+                  <input type="tel" name="phone" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white font-sans" required />
+                </div>
+                <div>
+                  <label class="block text-sm text-stone-600 mb-2">メールアドレス <span class="text-red-500">*</span></label>
+                  <input type="email" name="email" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white font-sans" required />
+                </div>
+                
+                <!-- アレルギー情報 -->
+                <div class="pt-4 border-t border-stone-100">
+                  <label class="block text-sm text-stone-600 mb-2">アレルギーの有無 <span class="text-red-500">*</span></label>
+                  <select id="allergy-select" name="has_allergy" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none appearance-none bg-white font-sans text-stone-800" required>
+                    <option value="">選択してください</option>
+                    <option value="なし">なし</option>
+                    <option value="あり">あり</option>
+                  </select>
+                </div>
+                <div id="allergy-detail-block" class="hidden fade-in">
+                  <label class="block text-sm text-stone-600 mb-2">アレルギーの詳細 <span class="text-red-500">*</span></label>
+                  <textarea id="allergy-detail-input" name="allergy_detail" rows="2" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white resize-none font-sans" placeholder="例：妻が甲殻類アレルギーです"></textarea>
+                </div>
+
+                <div>
+                  <label class="block text-sm text-stone-600 mb-2">その他ご要望（サプライズのメッセージ等）</label>
+                  <textarea name="requests" rows="3" class="w-full p-3 border border-stone-300 focus:border-stone-800 outline-none bg-white resize-none font-sans" placeholder="例：ケーキのプレートに「Happy Birthday」と書いてほしいです"></textarea>
+                </div>
+              </div>
+            </div>
+            
+            <div class="mt-10">
+              <button type="submit" id="submit-btn" class="w-full bg-stone-800 text-white px-8 py-4 tracking-widest hover:bg-stone-700 transition-colors font-medium text-lg disabled:bg-stone-400">
+                予約をリクエストする
+              </button>
+              
+              <div id="error-message" class="hidden mt-6 bg-red-50 border border-red-200 p-4 text-left text-sm text-red-700 font-sans shadow-sm">
+                <p class="font-bold mb-1">通信エラーが発生しました</p>
+                <p id="error-detail" class="text-xs"></p>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div id="step-2" class="hidden text-center py-10 fade-in">
+          <div class="w-16 h-16 rounded-full bg-stone-800 text-white flex items-center justify-center mx-auto mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+          </div>
+          <h3 class="text-2xl text-stone-800 mb-4 tracking-widest">ご予約リクエストを承りました</h3>
+          <p class="text-stone-600 mb-8 leading-relaxed text-sm font-sans">
+            この度はお施主様の大切な記念日のご予約リクエスト、誠にありがとうございます。<br /><br />
+            現在、店舗にて空席状況を確認しております。<br />
+            <strong class="text-stone-800">店舗からの「予約確定メール」または「ご案内メール」の到着をお待ちください。</strong><br />
+            （ご入力いただいたメールアドレス宛に、受付確認の自動返信メールを送信しております）
+          </p>
+          <button onclick="location.reload()" class="text-stone-500 hover:text-stone-800 text-sm border-b border-stone-300 pb-1">トップページへ戻る</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer class="bg-stone-900 text-stone-400 py-12 text-center text-sm font-sans">
+    <p class="tracking-widest mb-2 font-serif text-stone-300">9Sense dining</p>
+    <p class="text-xs">&copy; 2026 DloFres. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    // ★★★ここに記念日用GASのウェブアプリURLを貼り付けます★★★
+    const GAS_URL = "★ここにURLを貼り付けます★";
+
+    // ヘッダーのスクロール制御
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      const title = document.getElementById('header-title');
+      const sub = document.getElementById('header-sub');
+      
+      if (window.scrollY > 50) {
+        header.classList.add('bg-white/95', 'backdrop-blur-sm', 'shadow-sm', 'py-3');
+        header.classList.remove('bg-transparent', 'py-5');
+        title.classList.replace('text-white', 'text-stone-800');
+        sub.classList.replace('text-white/80', 'text-stone-500');
+      } else {
+        header.classList.remove('bg-white/95', 'backdrop-blur-sm', 'shadow-sm', 'py-3');
+        header.classList.add('bg-transparent', 'py-5');
+        title.classList.replace('text-stone-800', 'text-white');
+        sub.classList.replace('text-stone-500', 'text-white/80');
+      }
+    });
+
+    function scrollToReservation() {
+      document.getElementById('reservation-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // 要素の取得
+    const courseSelect = document.getElementById('course-select');
+    const annivBlock = document.getElementById('anniversary-block');
+    const datetimeBlock = document.getElementById('datetime-block');
+    const customerBlock = document.getElementById('customer-block');
+    const timeSelect = document.getElementById('time-select');
+    const dateInput = document.getElementById('date-input');
+    const dateError = document.getElementById('date-error');
+    
+    // コース選択によるUI切り替え
+    courseSelect.addEventListener('change', (e) => {
+      const val = e.target.value;
+      if (val) {
+        annivBlock.classList.remove('hidden');
+        datetimeBlock.classList.remove('hidden');
+        customerBlock.classList.remove('hidden');
+        
+        // 時間の選択肢を切り替え
+        timeSelect.innerHTML = '<option value="">選択</option>';
+        if (val.includes('ランチ')) {
+          timeSelect.innerHTML += '<option value="11:00">11:00</option><option value="13:30">13:30</option>';
+        } else if (val.includes('ディナー')) {
+          timeSelect.innerHTML += '<option value="17:30">17:30</option><option value="18:00">18:00</option>';
+        }
+        // コース変更時に日付チェックを再実行
+        checkDateValidity();
+      } else {
+        annivBlock.classList.add('hidden');
+        datetimeBlock.classList.add('hidden');
+        customerBlock.classList.add('hidden');
+      }
+    });
+
+    // カレンダーの制御（前日まで＆定休日）
+    const today = new Date();
+    // 予約可能日は明日以降（+1日）
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const minDateStr = tomorrow.toISOString().split('T')[0];
+    dateInput.setAttribute('min', minDateStr);
+
+    function checkDateValidity() {
+      const selectedDateStr = dateInput.value;
+      if (!selectedDateStr) {
+        dateError.classList.add('hidden');
+        document.getElementById('submit-btn').disabled = false;
+        return;
+      }
+
+      const dateObj = new Date(selectedDateStr);
+      const dayOfWeek = dateObj.getDay(); // 0:日, 1:月, 2:火, 3:水, 4:木, 5:金, 6:土
+      const courseVal = courseSelect.value;
+      
+      let errorMsg = '';
+
+      if (selectedDateStr <= today.toISOString().split('T')[0]) {
+        errorMsg = '当日のご予約は承れません。翌日以降を選択してください。';
+      } else if (dayOfWeek === 2 || dayOfWeek === 3) {
+        errorMsg = '火曜日・水曜日は定休日となります。';
+      } else if (dayOfWeek === 1 && courseVal.includes('ディナー')) {
+        errorMsg = '月曜日のディナーはお休みとなります。';
+      }
+
+      if (errorMsg) {
+        dateError.innerText = errorMsg;
+        dateError.classList.remove('hidden');
+        dateInput.value = ''; // 不正な日付をリセット
+        document.getElementById('submit-btn').disabled = true;
+      } else {
+        dateError.classList.add('hidden');
+        document.getElementById('submit-btn').disabled = false;
+      }
+    }
+
+    dateInput.addEventListener('change', checkDateValidity);
+
+    // アレルギー制御
+    const allergySelect = document.getElementById('allergy-select');
+    const allergyDetailBlock = document.getElementById('allergy-detail-block');
+    const allergyDetailInput = document.getElementById('allergy-detail-input');
+
+    allergySelect.addEventListener('change', (e) => {
+      if (e.target.value === 'あり') {
+        allergyDetailBlock.classList.remove('hidden');
+        allergyDetailInput.setAttribute('required', 'required');
+      } else {
+        allergyDetailBlock.classList.add('hidden');
+        allergyDetailInput.removeAttribute('required');
+        allergyDetailInput.value = '';
+      }
+    });
+
+    // お子様フィールド制御
+    const childrenSelect = document.getElementById('children-select');
+    const childFields = document.getElementById('child-fields');
+    const childAges = document.getElementById('childAges');
+    const childMeal = document.getElementById('childMeal');
+
+    childrenSelect.addEventListener('change', (e) => {
+      if (parseInt(e.target.value) > 0) {
+        childFields.classList.remove('hidden');
+        childAges.setAttribute('required', 'required');
+        childMeal.setAttribute('required', 'required');
+      } else {
+        childFields.classList.add('hidden');
+        childAges.removeAttribute('required');
+        childMeal.removeAttribute('required');
+        childAges.value = '';
+        childMeal.value = '';
+      }
+    });
+
+    // フォーム送信処理
+    const form = document.getElementById('reservation-form');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorMessage = document.getElementById('error-message');
+    const errorDetail = document.getElementById('error-detail');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      if (GAS_URL === "★ここにURLを貼り付けます★" || GAS_URL === "") {
+        alert("システムエラー：GASのURLが設定されていません。コードを確認してください。");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "送信中...";
+      errorMessage.classList.add('hidden');
+
+      const formData = new FormData(form);
+      const data = Object.fromEntries(formData.entries());
+
+      try {
+        const response = await fetch(GAS_URL, {
+          method: 'POST',
+          body: JSON.stringify(data),
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' }
+        });
+
+        if (!response.ok) throw new Error(`送信エラー (${response.status})`);
+
+        let result;
+        try {
+          result = await response.json();
+        } catch (parseError) {
+          throw new Error("URLが間違っているか、GASの設定が完了していません。");
+        }
+
+        if (result.status === "error") throw new Error(`システムエラー: ${result.message}`);
+
+        document.getElementById('step-1').classList.add('hidden');
+        document.getElementById('step-2').classList.remove('hidden');
+        window.scrollTo({ top: document.getElementById('reservation-section').offsetTop - 80, behavior: 'smooth' });
+
+      } catch (error) {
+        console.error('Error:', error);
+        errorDetail.innerText = error.message;
+        errorMessage.classList.remove('hidden');
+        submitBtn.disabled = false;
+        submitBtn.innerText = "予約をリクエストする";
+      }
+    });
+  </script>
+</body>
+</html>
